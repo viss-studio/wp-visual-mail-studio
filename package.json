@@ -1,0 +1,17 @@
+{
+  "name": "dimabozz-visual-email-workflows",
+  "version": "1.7.8",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [],
+  "author": "Dmitriy Ryndin",
+  "license": "GPL-2.0-or-later",
+  "description": "",
+  "dependencies": {
+    "@xyflow/react": "^12.12.1",
+    "esbuild": "^0.25.12",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

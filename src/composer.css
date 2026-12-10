@@ -1,0 +1,398 @@
+.dbzew-compose {
+  position: fixed;
+  inset: 32px 0 0;
+  background: #edf2f2;
+  z-index: 90000;
+  overflow: auto;
+  padding: 12px;
+  box-sizing: border-box;
+}
+.dbzew-compose header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.dbzew-compose header strong {
+  margin-right: auto;
+  color: white;
+  font-size: 20px;
+}
+.lettergrid {
+  display: grid;
+  grid-template-columns: minmax(210px, 23fr) minmax(300px, 50fr) minmax(
+      220px,
+      27fr
+    );
+  gap: 10px;
+  align-items: start;
+}
+.lettergrid section {
+  min-width: 0;
+}
+.lettergrid input,
+.lettergrid select {
+  max-width: 100%;
+}
+.letterpreview iframe {
+  display: block;
+  margin: 14px auto;
+  height: 65vh;
+  max-width: 100%;
+  border: 1px solid #cad4d4;
+  background: white;
+}
+.dbzew-compose .rowbtn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 4px 0;
+}
+.dbzew-compose .active {
+  border-color: #126851;
+  background: #e0f3ed;
+}
+.dbzew-compose .tools {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.dbzew-compose .tools select {
+  width: auto;
+  max-width: 100%;
+}
+.dbzew-compose label {
+  margin-bottom: 5px;
+}
+.dbzew-compose fieldset {
+  min-width: 0;
+  border: 1px solid #cedada;
+  padding: 8px;
+}
+@media (max-width: 900px) {
+  .lettergrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .letterpreview {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}
+@media (max-width: 580px) {
+  .lettergrid {
+    display: block;
+  }
+  .dbzew-compose header {
+    flex-wrap: wrap;
+  }
+}
+.dbzew-compose {
+  background: #f6f6fa;
+  padding: 0;
+  color: #292637;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.dbzew-compose header {
+  background: white;
+  color: #272337;
+  border-radius: 0;
+  margin: 0;
+  border-bottom: 1px solid #dedde8;
+  padding: 12px 22px;
+}
+.dbzew-compose header strong {
+  color: #292637;
+}
+.dbzew-compose button {
+  border: 1px solid #dedee7;
+  color: #393349;
+  border-radius: 8px;
+  background: white;
+}
+.dbzew-compose button.primary,
+.dbzew-compose .sel {
+  background: #6741a2;
+  color: white;
+  border-color: #6741a2;
+}
+.workgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  min-height: 0;
+  flex: 1;
+}
+.sheetarea {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.viewtools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background: white;
+}
+.viewtools small {
+  color: #625e70;
+}
+.workspace {
+  overflow: auto;
+  flex: 1;
+  padding: 32px 16px 60px;
+  box-sizing: border-box;
+}
+.paper {
+  max-width: 100%;
+  box-shadow: 0 8px 34px #2222;
+  margin: auto;
+}
+.sheetrow {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  box-sizing: border-box;
+}
+.sheetrow:hover {
+  outline: 1px solid #bc9ed8;
+  outline-offset: -1px;
+}
+.sheetrow.on {
+  outline: 2px solid #8153ae;
+  outline-offset: -2px;
+}
+.atom {
+  display: flow-root;
+  min-height: 15px;
+  cursor: text;
+  overflow-wrap: anywhere;
+}
+.atom img {
+  cursor: pointer;
+}
+.atom h1 {
+  color: inherit;
+}
+.cells {
+  display: grid;
+  position: relative;
+}
+.cells.stack {
+  display: block;
+}
+.chosenCell {
+  outline: 1px dashed #8850ae;
+}
+.badge {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  transform: translateY(-75%);
+  background: #70409d;
+  color: white;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: grab;
+  z-index: 3;
+}
+.dbzew-compose .grip {
+  position: absolute;
+  z-index: 2;
+  border: 0;
+  touch-action: none;
+  background: #905ab7;
+  border-radius: 5px;
+  padding: 0;
+  min-height: 0;
+}
+.grip.top,
+.grip.bottom {
+  height: 7px;
+  width: 30px;
+  left: calc(50% - 15px);
+  cursor: ns-resize;
+}
+.grip.top {
+  top: 0;
+}
+.grip.bottom {
+  bottom: 0;
+}
+.grip.left,
+.grip.right,
+.grip.split {
+  height: 30px;
+  width: 7px;
+  top: calc(50% - 15px);
+  cursor: ew-resize;
+}
+.grip.left {
+  left: 0;
+}
+.grip.right {
+  right: 0;
+}
+.grip.split {
+  transform: translateX(-50%);
+}
+.grip em {
+  position: absolute;
+  bottom: 8px;
+  background: #422259;
+  color: white;
+  white-space: nowrap;
+  font: 12px system-ui;
+  padding: 3px 6px;
+  pointer-events: none;
+}
+.rail {
+  overflow: auto;
+  padding: 0 18px 32px;
+  background: white;
+  border-left: 1px solid #dedde8;
+}
+.rail nav {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 10px 0;
+  margin: 0;
+  z-index: 2;
+  gap: 3px;
+}
+.rail nav button {
+  padding: 7px;
+}
+.tiles,
+.padfields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.dbzew-compose .tiles button {
+  background: #f4f2fa;
+  border: 0;
+  min-height: 63px;
+}
+.tiles b {
+  display: block;
+  color: #72518c;
+  font-size: 19px;
+}
+.rail input,
+.rail select,
+.rail textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+.rail .tools {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.placeholder,
+.addmore {
+  width: 100%;
+  text-align: center;
+  padding: 18px;
+  background: #faf8fc;
+}
+.paper .liveText {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+.rail .actions {
+  display: flex;
+  gap: 4px;
+}
+.dbzew-compose .noticebox {
+  margin: 0;
+}
+.dbzew-compose .rail button:hover {
+  border-color: #905ab7;
+}
+@media (max-width: 760px) {
+  .workgrid {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+  .viewtools small {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .workgrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .sheetarea {
+    flex: 1;
+  }
+  .rail {
+    max-height: 35vh;
+  }
+  .workspace {
+    padding: 18px 6px;
+  }
+}
+.bands {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.band {
+  display: none;
+  position: absolute;
+  background: repeating-linear-gradient(
+    -45deg,
+    #9853b831 0 1px,
+    transparent 1px 5px
+  );
+}
+.b0 {
+  inset: 0 0 auto;
+}
+.b1 {
+  inset: 0 0 0 auto;
+}
+.b2 {
+  inset: auto 0 0;
+}
+.b3 {
+  inset: 0 auto 0 0;
+}
+.sheetrow:has(> .top:is(:hover, .held)) .b0,
+.sheetrow:has(> .right:is(:hover, .held)) .b1,
+.sheetrow:has(> .bottom:is(:hover, .held)) .b2,
+.sheetrow:has(> .left:is(:hover, .held)) .b3 {
+  display: block;
+}
+.layoutview img {
+  max-width: 100%;
+  height: auto;
+}
+.layoutview [data-path]:hover {
+  outline: 1px dashed #7956ae;
+}
+.layoutview table {
+  border-spacing: 0;
+}
+.paper.mobile .layoutview .col,
+.paper.narrow .layoutview .col {
+  display: block !important;
+  width: 100% !important;
+}
+.paper.mobile .layoutview .gap,
+.paper.narrow .layoutview .gap {
+  display: block;
+  height: 16px;
+}
